@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Launchpad - تجربة إطلاق عملات</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317171a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='white' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Launchpad الرئيسية">
+        <span class="brand-mark">L</span>
+        <span>Launchpad</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a class="active" href="#launch">إطلاق عملة</a>
+        <a href="#tokens">استكشاف</a>
+        <a href="#how">كيف يعمل</a>
+      </nav>
+      <button class="wallet-button" id="walletButton" type="button">
+        <span class="wallet-dot"></span>
+        <span id="walletLabel">ربط المحفظة</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="launch">
+        <div>
+          <span class="eyebrow">وضع التجربة فقط</span>
+          <h1>أطلق عملتك بطريقة سهلة</h1>
+          <p>صمّم وأطلق عملة تجريبية دون أي معاملة حقيقية أو نشر على blockchain.</p>
+        </div>
+        <div class="hero-badge">
+          <span>محفظة تجريبية</span>
+          <strong id="heroBalance">5.00 SOL</strong>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="form-card" aria-labelledby="formTitle">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div>
+              <h2 id="formTitle">تفاصيل العملة</h2>
+              <p>أدخل المعلومات الأساسية لعملة التجربة.</p>
+            </div>
+          </div>
+
+          <form id="launchForm">
+            <div class="field full">
+              <label for="logo">صورة العملة</label>
+              <label class="upload-box" for="logo">
+                <input id="logo" type="file" accept="image/png,image/jpeg" />
+                <span class="upload-icon" id="uploadPreview">+</span>
+                <span><strong>رفع صورة</strong><small>PNG أو JPG - حتى 2 ميجابايت</small></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="name">اسم العملة</label>
+              <input id="name" type="text" placeholder="مثال: قط النوبة" maxlength="24" required />
+            </div>
+
+            <div class="field">
+              <label for="symbol">رمز العملة</label>
+              <input id="symbol" type="text" placeholder="مثال: CAT" maxlength="8" required />
+            </div>
+
+            <div class="field full">
+              <label for="description">الوصف</label>
+              <textarea id="description" rows="4" maxlength="220" placeholder="اشرح فكرة العملة..." required></textarea>
+              <span class="char-count"><span id="charCount">0</span>/220</span>
+            </div>
+
+            <div class="field full">
+              <label for="website">الموقع الاجتماعي <span>اختياري</span></label>
+              <input id="website" type="url" placeholder="https://" />
+            </div>
+
+            <button class="submit-button" type="submit">
+              إنشاء العملة التجريبية
+              <span>←</span>
+            </button>
+          </form>
+        </section>
+
+        <aside class="preview-card">
+          <div class="preview-head">
+            <span>معاينة</span>
+            <span class="live-dot">تجريبي</span>
+          </div>
+          <div class="token-preview">
+            <div class="token-logo" id="tokenLogo">?</div>
+            <div>
+              <h3 id="tokenName">اسم العملة</h3>
+              <span id="tokenSymbol">$TOKEN</span>
+            </div>
+          </div>
+          <p class="token-description" id="tokenDescription">سيظهر وصف العملة هنا.</p>
+          <div class="stats">
+            <div><span>السعر التجريبي</span><strong id="tokenPrice">$0.000012</strong></div>
+            <div><span>التقدم</span><strong>0%</strong></div>
+          </div>
+          <div class="progress"><span></span></div>
+          <div class="wallet-summary">
+            <div>
+              <span>الرصيد المتاح</span>
+              <strong id="previewBalance">5.00 SOL</strong>
+            </div>
+            <div class="wallet-address" id="walletAddress">غير مربوط</div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="tokens-section" id="tokens">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div>
+            <h2>العملات التجريبية الحديثة</h2>
+            <p>نموذج للصفقات والبطاقات داخل التجربة.</p>
+          </div>
+        </div>
+        <div class="token-grid" id="tokenGrid">
+          <article class="token-item">
+            <div class="mini-logo purple">M</div>
+            <div><h3>Mooncat</h3><span>$MCAT</span></div>
+            <strong class="gain">+24.8%</strong>
+          </article>
+          <article class="token-item">
+            <div class="mini-logo yellow">S</div>
+            <div><h3>Sandwich</h3><span>$SAND</span></div>
+            <strong>+8.2%</strong>
+          </article>
+          <article class="token-item">
+            <div class="mini-logo green">G</div>
+            <div><h3>GreenBean</h3><span>$BEAN</span></div>
+            <strong class="gain">+12.1%</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="walletModal">
+      <button class="close-modal" id="closeModal" type="button" aria-label="إغلاق">×</button>
+      <div class="modal-icon">S</div>
+      <h2>ربط محفظة تجريبية</h2>
+      <p>لن يتم طلب أي بيانات أو توقيع معاملات حقيقية.</p>
+      <button class="connect-button" id="connectWallet" type="button">تفعيل المحفظة التجريبية</button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status">
+      <span>✓</span>
+      <div><strong>تمت المحاكاة بنجاح</strong><small>تم إنشاء العملة التجريبية.</small></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
